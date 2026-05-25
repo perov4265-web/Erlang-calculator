@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erlang-calculator"
+version = "1.2.0"
+description = "Калькулятор Эрланга (B, C, A) с экспортом расчётов в Word"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Трусов И.П.", email = "i@sb-p.ru" }]
+keywords = ["erlang", "queueing", "call-center", "telephony", "erlang-b", "erlang-c"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Intended Audience :: Telecommunications Industry",
+]
+dependencies = [
+    "python-docx>=1.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pyinstaller>=6.0"]
+
+[project.gui-scripts]
+erlang-calculator = "erlang_calc.app:main"
+
+[project.urls]
+Homepage = "https://github.com/your-username/erlang-calculator"
+Issues = "https://github.com/your-username/erlang-calculator/issues"
+
+[tool.setuptools]
+packages = ["erlang_calc"]
+
+[tool.setuptools.package-data]
+"*" = ["../assets/*.ico", "../assets/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
